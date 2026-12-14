@@ -14,7 +14,7 @@ Built by [Denzil Nelson](https://denzil10.github.io).
 
 ## Tests
 - `node tests/strategies.js sim.js`: win rate of naive rules vs the visible estimate on 4,000 stores per trip type.
-- `PYTHONPATH=~/.agents python3 tests/playtest.py <url> <outdir>`: headless Chrome at 1280×800 and 390×844, plays all five trips, captures screenshots, console errors and load timings.
+- `PYTHONPATH=~/.agents python3 tests/playtest.py <url> <outdir>`: headless Chrome at 1280×800 and 390×844, plays all five trips, captures screenshots, console errors and load timings. The automation browser injects one "Cannot redefine property: offsetHeight" pageerror on every page (also on a blank page); filter it.
 - `tests/og.html` renders `og.png` (1200×630) when screenshotted at that size.
 
 ## License
