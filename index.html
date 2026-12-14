@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Other Line: pick the fastest checkout, daily</title>
+<meta name="description" content="A daily game: pick the checkout line, then watch every line play out and see where you would have finished. Five trips a day, no signup.">
+<meta property="og:title" content="The Other Line">
+<meta property="og:description" content="Pick the checkout line. Then watch every line play out and see where you would have finished. Five trips a day.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denzil10.github.io/other-line/">
+<meta property="og:image" content="https://denzil10.github.io/other-line/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://denzil10.github.io/other-line/og.png">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e4572e'/%3E%3Crect x='7' y='8' width='4' height='16' rx='2' fill='%23fff'/%3E%3Crect x='14' y='12' width='4' height='12' rx='2' fill='%23fff' opacity='.6'/%3E%3Crect x='21' y='16' width='4' height='8' rx='2' fill='%23fff' opacity='.35'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><h1>The Other Line</h1></div>
+  <div class="meta"><span id="day"></span><span id="trips" aria-label="Today's trips"></span></div>
+</header>
+
+<main>
+  <section id="brief" class="brief">
+    <p class="kicker" id="title"></p>
+    <p class="ask" id="ask">You have <b id="items"></b> items. Tap the line you'd join.</p>
+  </section>
+
+  <div class="clockbar" id="clockbar" hidden><span id="clock">0:00</span><button id="skip" class="ghost">Skip ›</button></div>
+
+  <section id="store" class="store" aria-label="Checkout lanes"></section>
+
+  <section id="result" class="card result" hidden aria-live="polite"></section>
+
+  <section id="summary" class="card summary" hidden aria-live="polite"></section>
+
+  <details class="how">
+    <summary>How the store works</summary>
+    <p>Every shopper costs about 20 seconds before a single item is scanned (hello, payment, bags). A cashier scans an item in about 3 seconds. Cash adds ~12 s, coupons ~25 s. Trainees scan slower, veterans faster, chatty cashiers add small talk. Self-checkout is one queue feeding four machines, but shoppers scan slower than cashiers and machines call for an attendant.</p>
+    <p>Some trouble is invisible from the queue: price checks, declined cards. You are scored on seconds lost to the best line, and separately on whether your read was right given what you could see.</p>
+    <p>Everyone gets the same five trips each day. Lines are generated from the date, nothing leaves your browser.</p>
+  </details>
+</main>
+
+<footer class="foot">
+  <span>Built by <a href="https://denzil10.github.io">Denzil Nelson</a></span>
+  <span>·</span><a href="https://github.com/Denzil10/other-line">Source</a>
+  <span>·</span><button id="practice" class="link">Practice store</button>
+</footer>
+
+<script src="sim.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
